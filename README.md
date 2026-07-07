@@ -109,7 +109,7 @@ Train the Bayesian MetaKoopman model with the config-driven entrypoint (see
 default hyperparameters):
 
 ```bash
-python -m baselines.train_bayesiankoopman_v2 \
+python -m baselines.train_bayesiankoopman \
   -e Hopper -x experiments -i 0 --seed 10 --device cuda:0 \
   --config configs/bayesian_koopman.yaml
 ```
