@@ -1,0 +1,6 @@
+*.pyc
+
+experiments/*
+data/*
+TD3/models/*
+TD3/results/*

@@ -1,0 +1,39 @@
+# Default hyperparameters for the Bayesian MetaKoopman trainer.
+# These reproduce the original baselines/train_bayesiankoopman.py defaults.
+# Anything omitted here falls back to the dataclass defaults in
+# baselines/bayesian_koopman/config.py. CLI flags (--seed, --device, ...)
+# override whatever is set here.
+
+seed: 10
+device: "cuda:3"
+model_name: "BayesianKoopman"
+
+data:
+  datasets_dir: "data/datasets2"
+  history_size: 16
+  training_horizon: 32
+  prediction_horizon: 32
+  batch_size: 512
+
+model:
+  hidden_dim: 48
+  state_embedding_dim: 128
+  action_embedding_dim: 64
+  num_heads: 8
+  num_encoder_layers: 1
+  num_decoder_layers: 1
+  dropout: 0.0
+
+optim:
+  learning_rate: 0.003
+  weight_decay: 0.0001
+  lr_step_size: null  # null -> n_epochs // 3, matching the original script
+  lr_gamma: 0.3
+  grad_clip_norm: 1.0
+
+train:
+  n_epochs: 300
+  print_every: 1
+  checkpoint_every: 25
+  max_uncertainty_eval_batch_index: 100
+  max_prior_update_samples: 1000000
